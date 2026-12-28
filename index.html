@@ -2,17 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-/* The homepage goes live at midnight in Zurich = 22:00 UTC on 22 September 2026.
-   Before that, visitors are sent to the countdown page. Add ?preview to bypass. */
-(function () {
-  var RELEASE = Date.UTC(2026, 8, 22, 22, 0, 0);
-  if (location.protocol === 'file:') return;
-  if (location.search.indexOf('preview') !== -1) return;
-  if (Date.now() < RELEASE) location.replace('/novalis/');
-})();
-</script>
-
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://w.soundcloud.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foxako - Am I Alive | Chapter One of NOVALIS</title>
 <meta name="description" content="Am I Alive, the first chapter of NOVALIS: an animated science-fiction universe by Foxako, where cinematic electronic music, 3D animation and storytelling unfold together.">
@@ -31,8 +22,9 @@
 <meta name="twitter:title" content="Foxako - Am I Alive | Chapter One of NOVALIS">
 <meta name="twitter:description" content="An animated science-fiction universe where cinematic electronic music, 3D animation and storytelling unfold together.">
 <meta name="twitter:image" content="https://foxako.com/assets/og_image.jpg">
-<link rel="stylesheet" href="styles/release.css">
+<link rel="stylesheet" href="styles/site.css">
 <script src="scripts/release.js" defer></script>
+<script src="scripts/objets.js" defer></script>
 </head>
 <body>
 
@@ -54,10 +46,9 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <video class="bg" autoplay muted loop playsinline preload="auto" poster="assets/hero_skyline.jpg" data-src="assets/hero.mp4"></video>
-  <div class="scrim"></div>
+  <video class="bg" muted loop playsinline preload="none" poster="assets/hero_skyline.jpg" data-src="assets/hero.mp4" aria-hidden="true" tabindex="-1"></video><div class="scrim"></div>
   <div class="wrap">
-    <div class="kicker">Chapter One of NOVALIS</div>
+    
     <h1 class="sr-only">Foxako - Am I Alive, Chapter One of NOVALIS</h1>
     <img class="logo" src="assets/logo_aia_t.png" alt="Am I Alive">
     <p class="lead">An animated science-fiction universe where cinematic electronic music, 3D animation and storytelling unfold together.</p>
@@ -73,19 +64,17 @@
 <!-- WATCH -->
 <section id="watch">
   <div class="wrap">
-    <div class="sec-head"><div class="kicker">The music video</div><h2>Am I <span class="o">Alive</span></h2></div>
-    <div class="media">
-      <iframe src="https://www.youtube.com/embed/EL3q3VxXFTs" title="Foxako - Am I Alive" loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    </div>
-    <div class="watch-caption"><p>Chapter One of NOVALIS. Music, story and animation by Foxako.</p><a href="#world">See inside the chapter ↓</a></div>
+    <div class="sec-head"><h2>Am I <span class="o">Alive</span></h2></div>
+    <div class="media"><iframe src="https://www.youtube-nocookie.com/embed/EL3q3VxXFTs?rel=0" title="Foxako - Am I Alive" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="watch-caption"><p>Chapter One of NOVALIS. Music, story and animation by Foxako.</p><a href="#world">See inside the chapter</a></div>
   </div>
 </section>
 
 <!-- LISTEN -->
-<section id="listen">
+<section id="listen" class="orange">
+  <div class="bord haut" style="--c:var(--navy)"></div>
   <div class="wrap">
-    <div class="sec-head"><div class="kicker">Single &middot; Chapter 01</div><h2>Listen to <span class="o">Am I Alive</span></h2></div>
+    <div class="sec-head"><h2>Listen to <span class="o">Am I Alive</span></h2></div>
     <div class="listen">
       <button class="art artwork-button" data-full="assets/coverart_amialive-large.jpg" aria-label="Enlarge Am I Alive cover art"><img src="assets/coverart_amialive-web.jpg" width="640" height="640" alt="Am I Alive cover art" loading="lazy"></button>
       <div class="stack"><p>The first release in the NOVALIS saga, out now.</p>
@@ -97,27 +86,22 @@
           <a class="plat" href="https://music.amazon.fr/albums/B0HHY8SXFZ?marketplaceId=A13V1IB3VIYZZH&amp;musicTerritory=FR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm-1.2 6h2.4v12h-2.4zm-4 3h2.4v6H6.8zm8 0h2.4v6h-2.4z"/></svg>Amazon Music</a>
           <a class="plat" href="https://on.soundcloud.com/NLDB6CGR0giCVONY4z" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27.874 16.069c-0.565 0-1.105 0.11-1.596 0.308-0.328-3.574-3.447-6.377-7.25-6.377-0.931 0-1.834 0.176-2.635 0.474-0.311 0.116-0.393 0.235-0.393 0.466v12.585c0 0.243 0.195 0.445 0.441 0.469 0.011 0.001 11.36 0.007 11.434 0.007 2.278 0 4.125-1.776 4.125-3.965s-1.848-3.966-4.126-3.966zM12.5 24h1l0.5-7.007-0.5-6.993h-1l-0.5 6.993zM9.5 24h-1l-0.5-5.086 0.5-4.914h1l0.5 5zM4.5 24h1l0.5-4-0.5-4h-1l-0.5 4zM0.5 22h1l0.5-2-0.5-2h-1l-0.5 2z"/></svg>SoundCloud</a>
         </div>
-        <p class="small"><a href="https://distrokid.com/hyperfollow/foxako/am-i-alive" target="_blank" rel="noopener">Am I Alive on all platforms ↗</a></p>
+        <p class="small"><a href="https://distrokid.com/hyperfollow/foxako/am-i-alive" target="_blank" rel="noopener">Am I Alive on all platforms</a></p>
       </div>
     </div>
   </div>
+<div class="bord bas" style="--c:var(--navy)"></div>
 </section>
 
 <!-- COMMUNITY -->
 <section id="discord">
-  <div class="wrap">
+  <div class="wrap"><canvas class="objet autocollant" data-objet="st-bbeul" data-profondeur="0.13" data-taille="1.4" data-tour="0.38" aria-hidden="true"></canvas>
     <div class="disc">
-      <div class="ic" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.249a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.036A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127c-.598.35-1.22.645-1.873.891a.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.028zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>
-      </div>
+      <video class="ic" src="assets/foxako_avatar_loop.mp4" data-boucle muted loop playsinline preload="none" aria-label="The Foxako avatar"></video>
       <div>
-        <div class="kicker">Community</div>
+        
         <h2>Join the <span class="o">Discord</span></h2>
-        <div class="perks">
-          <span class="perk">Snippets before release</span>
-          <span class="perk">Behind the scenes</span>
-          <span class="perk">Talk with the community</span>
-        </div>
+        <p>Snippets before release, behind the scenes, and a place to talk with the community.</p>
       </div>
       <div class="go">
         <a class="btn solid" id="discordBtn" href="https://discord.gg/wDdw82DTWy" target="_blank" rel="noopener">Join the server</a>
@@ -128,20 +112,18 @@
 
 <!-- THE WORLD -->
 <section id="world">
-  <div class="wrap">
-    <div class="sec-head"><div class="kicker">The world</div><h2>Enter <span class="o">NOVALIS</span></h2></div>
-    <p style="max-width:800px;">A science-fiction saga unfolding through music and animation. Explore Chapter One below. Future chapters will be released separately, as their music and stories take shape.</p>
-    <div class="arcbar" aria-label="Chapter one of an ongoing saga"><span class="chapter-index">01 <span>/ …</span></span></div>
+  <div class="wrap"><canvas class="objet autocollant" data-objet="st-bsi" data-profondeur="0.1" data-taille="1.2" data-tour="0.44" aria-hidden="true"></canvas><canvas class="objet " data-objet="clim" data-profondeur="0.06" data-taille="1.4" data-tour="0.8" style="right:0;top:-6px" aria-hidden="true"></canvas>
+    <div class="sec-head"><h2>Enter <span class="o">NOVALIS</span></h2></div>
+    <p class="intro">A science-fiction saga unfolding through music and animation. Explore Chapter One below. Future chapters will be released separately, as their music and stories take shape.</p>
     <div class="timeline">
 
       <button class="arc open" type="button" data-chapter-toggle="panel-ch01" aria-expanded="false" aria-controls="panel-ch01">
-        <span class="badge">Unlocked</span>
         <span class="ph"><img src="assets/coverart_amialive-web.jpg" alt="Am I Alive" loading="lazy"></span>
         <span class="ch">Chapter 01</span>
         <span class="yr">2302</span>
         <span class="nm">Am I Alive</span>
         <span class="ds">Seventy-five years after the fall, the surviving Nomiras build a society among the ruins. One of them finds something that should not exist.</span>
-        <span class="go" data-label-open="See inside ↓" data-label-close="Close ↑">See inside ↓</span>
+        <span class="go" data-label-open="See inside" data-label-close="Close">See inside</span>
       </button>
 
     <div class="chapter-panel" id="panel-ch01" hidden>
@@ -159,11 +141,10 @@
         </div>
         </div>
         <div class="cp-copy">
-          <p class="cp-eyebrow">01 &mdash; The story</p>
           <h3>A discovery in the ruins</h3>
-          <p>Asha, a Nomira from the ExNova-1 reconnaissance squad, enters the abandoned ruins of NOVALIS. Beneath an old bridge, a trail of powered cables leads her into a forgotten tunnel.</p>
+          <p>Asha, a Nomira from the ExNo-1 reconnaissance squad, enters the abandoned ruins of NOVALIS. Beneath an old bridge, a trail of powered cables leads her into a forgotten tunnel.</p>
           <details>
-            <summary>Full synopsis &middot; spoilers</summary>
+            <summary>Full synopsis, with spoilers</summary>
             <div class="stack">
               <p>&ldquo;Am I Alive&rdquo; opens the saga in 2302, long after the Last War. While the rest of her squad moves towards a mysterious source of infinite energy, Asha follows the cables alone.</p>
               <p>Hidden inside the tunnel, she discovers a cryogenic chamber containing the last human child. What Asha does not yet fully understand is that the child is also her. The child&rsquo;s consciousness was duplicated and transferred into Asha. While the original body and mind remained frozen in time, Asha continued to live, learn and grow through an entire lifetime.</p>
@@ -174,14 +155,13 @@
 
       <section class="cp-bts">
         <header class="cp-bts-head">
-          <p class="cp-eyebrow">02 &mdash; Behind the scenes</p>
           <h3>How the chapter was made</h3>
-          <p class="small">Four stages, from the first recording to the final frame.</p>
+          
         </header>
         <div class="bts-list">
         <article class="bts-item">
           <h4 class="bts-head"><button class="bts-toggle" type="button" aria-expanded="false" aria-controls="bts-music">
-            <span class="bts-num">01</span><span class="bts-name">Music production</span><span class="bts-count">3 videos</span><span class="bts-mark" aria-hidden="true"></span>
+            <span class="bts-name">Music production</span><span class="bts-count">3 videos</span><span class="bts-mark" aria-hidden="true"></span>
           </button></h4>
           <div class="bts-body" id="bts-music" hidden>
             <div class="cp-media">
@@ -198,7 +178,7 @@
         </article>
         <article class="bts-item">
           <h4 class="bts-head"><button class="bts-toggle" type="button" aria-expanded="false" aria-controls="bts-storyboard">
-            <span class="bts-num">02</span><span class="bts-name">Storyboarding</span><span class="bts-count">6 images</span><span class="bts-mark" aria-hidden="true"></span>
+            <span class="bts-name">Storyboarding</span><span class="bts-count">6 images</span><span class="bts-mark" aria-hidden="true"></span>
           </button></h4>
           <div class="bts-body" id="bts-storyboard" hidden>
             <div class="cp-media">
@@ -218,7 +198,7 @@
         </article>
         <article class="bts-item">
           <h4 class="bts-head"><button class="bts-toggle" type="button" aria-expanded="false" aria-controls="bts-3d">
-            <span class="bts-num">03</span><span class="bts-name">3D modeling</span><span class="bts-count">7 images</span><span class="bts-mark" aria-hidden="true"></span>
+            <span class="bts-name">3D modeling</span><span class="bts-count">7 images</span><span class="bts-mark" aria-hidden="true"></span>
           </button></h4>
           <div class="bts-body" id="bts-3d" hidden>
             <div class="cp-media">
@@ -239,7 +219,7 @@
         </article>
         <article class="bts-item">
           <h4 class="bts-head"><button class="bts-toggle" type="button" aria-expanded="false" aria-controls="bts-character">
-            <span class="bts-num">04</span><span class="bts-name">Character animation</span><span class="bts-count">6 images</span><span class="bts-mark" aria-hidden="true"></span>
+            <span class="bts-name">Character animation</span><span class="bts-count">6 images</span><span class="bts-mark" aria-hidden="true"></span>
           </button></h4>
           <div class="bts-body" id="bts-character" hidden>
             <div class="cp-media">
@@ -260,50 +240,34 @@
         </div>
       </section>
 
-      <p class="cp-foot"><a href="https://discord.gg/wDdw82DTWy" target="_blank" rel="noopener">Talk about this chapter on Discord &#8599;</a></p>
+      <p class="cp-foot"><a href="https://discord.gg/wDdw82DTWy" target="_blank" rel="noopener">Talk about this chapter on Discord</a></p>
     </div>
 
       <div class="arc locked" aria-label="Chapter 2, locked">
-        <div class="badge">Locked</div>
-        <div class="ph"></div>
+        <div class="ph"><canvas class="objet" data-objet="caisse" data-taille="1.15" data-profondeur="0" data-tour="0.6" style="left:0;right:0;margin:auto;top:62px" aria-hidden="true"></canvas></div>
         <div class="ch">Chapter 02</div>
-        <div class="yr">2<span class="redact">███</span>-2<span class="redact">███</span></div>
-        <div class="bar" style="width:80%"></div>
-        <div class="bar s" style="width:100%"></div>
-        <div class="bar s" style="width:62%"></div>
+        <div class="yr">2<span class="redact">███</span></div>
         <div class="hint">Unlocks with the next release</div>
       </div>
 
       <div class="arc locked" aria-label="Chapter 3, locked">
-        <div class="badge">Locked</div>
         <div class="ph"></div>
         <div class="ch">Chapter 03</div>
-        <div class="yr">2<span class="redact">███</span>-2<span class="redact">███</span></div>
-        <div class="bar" style="width:66%"></div>
-        <div class="bar s" style="width:94%"></div>
-        <div class="bar s" style="width:50%"></div>
+        <div class="yr">2<span class="redact">███</span></div>
         <div class="hint">Unlocks later</div>
       </div>
 
       <div class="arc locked" aria-label="Chapter 4, locked">
-        <div class="badge">Locked</div>
         <div class="ph"></div>
         <div class="ch">Chapter 04</div>
-        <div class="yr">2<span class="redact">███</span>-2<span class="redact">███</span></div>
-        <div class="bar" style="width:74%"></div>
-        <div class="bar s" style="width:88%"></div>
-        <div class="bar s" style="width:57%"></div>
+        <div class="yr">2<span class="redact">███</span></div>
         <div class="hint">Unlocks later</div>
       </div>
 
       <div class="arc locked" aria-label="Chapter 5, locked">
-        <div class="badge">Locked</div>
         <div class="ph"></div>
         <div class="ch">Chapter 05</div>
-        <div class="yr">2<span class="redact">███</span>-2<span class="redact">███</span></div>
-        <div class="bar" style="width:58%"></div>
-        <div class="bar s" style="width:84%"></div>
-        <div class="bar s" style="width:44%"></div>
+        <div class="yr">2<span class="redact">███</span></div>
         <div class="hint">Unlocks later</div>
       </div>
 
@@ -314,23 +278,30 @@
 </section>
 
 <!-- THE ARTIST -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head"><div class="kicker">The artist</div><h2>Who is <span class="o">Foxako</span></h2></div>
+<section id="about" class="nuit">
+  <div class="bord haut" style="--c:var(--navy)"></div>
+  <div class="wrap"><canvas class="objet autocollant" data-objet="st-little" data-profondeur="0.12" data-taille="1.1" data-tour="0.42" aria-hidden="true"></canvas><div class="sec-head"><h2>Who is <span class="o">Foxako</span></h2></div>
     <div class="artist">
       <div class="stack">
-        <p>Foxako is an electronic music producer and visual artist from French-speaking Switzerland. Drawing from electro house, French Touch, funk and disco, his music blends warm synthesizers, punchy rhythms and fragmented samples, with micro-sampling playing a central role in the way he chops, reshapes and rebuilds sound. Gaming-inspired details, imperfect textures and retrofuturist nostalgia are also part of his identity.</p>
+        <p>Foxako is an electronic music producer and 3D/2D visual artist from French-speaking Switzerland. Drawing from electro house, French Touch, funk and disco, his music blends warm synthesizers, punchy rhythms and fragmented samples, with micro-sampling playing a central role in the way he chops, reshapes and rebuilds sound. Gaming-inspired details, imperfect textures and retrofuturist nostalgia are also part of his identity.</p>
         <p>His process often begins with material he composes and records himself, before cutting it into small fragments and transforming it into something entirely new.</p>
         <p>Alongside the music, Foxako is building an evolving creative universe that connects his releases through characters, visuals and storytelling. He composes the music, writes the stories and leads the project&rsquo;s visual direction across graphic design, motion, 3D environments and animation.</p>
-        <aside class="artist-note" aria-labelledby="artist-note-title">
-          <h3 class="artist-note-label" id="artist-note-title">A note on my process</h3>
-          <p>The music and visuals of NOVALIS are made without generative AI. I prefer rough edges, imperfections and choices that carry a personal intention. Even when the result is less polished, I want it to feel like something I made, not something generated on my behalf.</p>
-        </aside>
+        <details class="demarche"><summary>A note on my process</summary><div class="stack">
+        <p>I used no AI at all on the first chapter, Am I Alive. It was an exercise for me, and a way to learn. I like rough edges, imperfections and choices that carry a personal intention, even when the result is less polished.</p>
+        <p>My music is always my own. I will never use AI to compose for me, or to create my samples.</p>
+        <p>For the chapters that follow, to save me time on the technical side of the world I’m building, AI helps me make add-ons and organise the whole project. It’s really complex, because I’ve been writing this universe for more than two years. For example, one add-on lets me organise my 3D assets across several Blender files linked together. AI also helps me with the UV mapping of my textures, and with placing assets procedurally when the backdrop of a scene needs it.</p>
+        <p>I tend to start from a cube, have fun with it, and end up with far more faces than I really need. AI helps me correct and optimise that geometry, which avoids unwanted errors in my renders and saves render time by bringing down the number of triangles per mesh. It also helps me complete my characters’ animations from several key poses.</p>
+        <p>I also have a local platform with the lore I’m writing, structured in different forms: places, characters, assets, a timeline and a map, all connected to the assets I’m creating. If I make a choice while texturing or modelling, it gets updated on the platform. I can also write down every idea I have for NOVALIS, and it gets organised where it belongs, without rewriting the intention of my words. Nothing becomes part of the story unless I decide it. This is key for me: I don’t get lost in my project, I always find what I wrote, and everything keeps making sense while I create.</p>
+        <p>I want to keep as much control as possible over the creation of my work. With the technical process made easier, I get to spend more time having fun, testing, creating and learning.</p></div></details>
       </div>
-      <div class="avatarbox">
-        <video autoplay muted loop playsinline preload="metadata"><source src="assets/foxako_avatar_loop.mp4" type="video/mp4"></video>
-      </div>
+      <div class="perso"><canvas class="objet derriere" data-objet="nuagea" data-profondeur="0.03" data-taille="5" style="right:-250px;bottom:250px" aria-hidden="true"></canvas><canvas class="objet derriere" data-objet="nuagec" data-profondeur="0.07" data-taille="4" style="left:-120px;bottom:14px" aria-hidden="true"></canvas><canvas class="heros" data-objet="avatar" role="img" aria-label="The Foxako avatar"></canvas></div>
     </div>
+  </div>
+<div class="bord bas" style="--c:var(--navy)"></div>
+</section>
+
+<section class="portraits">
+  <div class="wrap"><canvas class="objet autocollant" data-objet="st-chat" data-profondeur="0.16" data-taille="1.4" data-tour="0.46" aria-hidden="true"></canvas>
     <div class="pressrow">
       <div class="gallery" data-gallery aria-roledescription="carousel" aria-label="The Foxako avatar">
         <div class="gallery-track" id="gal-avatar" tabindex="0" aria-label="The Foxako avatar: swipe or use the arrow keys">
@@ -345,8 +316,8 @@
 
 <!-- CONTACT -->
 <section id="contact" aria-label="Social links and contact">
-  <div class="wrap contact-details">
-        <div class="social-section"><div class="kicker">Stay connected</div><h2>Follow <span class="o">Foxako</span></h2>
+  <div class="wrap contact-details"><canvas class="objet autocollant" data-objet="st-n4" data-profondeur="0.14" data-taille="0.7" data-tour="0.5" aria-hidden="true"></canvas><canvas class="objet" data-objet="distributeur" data-profondeur="0.05" data-taille="1" data-tour=".5" aria-hidden="true"></canvas>
+        <div class="social-section"><h2>Follow <span class="o">Foxako</span></h2>
           <div class="social">
             <a href="https://www.instagram.com/foxako/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.12 1.38C1.36 2.67.95 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.12-1.38.66-.66 1.07-1.33 1.38-2.12.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.12A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-10.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg><span>Instagram</span></a>
             <a href="https://www.tiktok.com/@foxako" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span></a>
@@ -365,8 +336,8 @@
 </main>
 <footer>
   <div class="wrap">
-    <span class="sig"><img src="assets/foxako_logomark_white.svg" alt="">Foxako · NOVALIS</span>
-    <span class="fl">Music, story &amp; animation by Foxako</span>
+    <span class="sig"><img src="assets/foxako_logomark_white.svg" alt="">Foxako</span>
+    <span class="fl">Music, story and animation by Foxako. Images, characters and models may not be reused.</span>
   </div>
 </footer>
 

@@ -146,13 +146,12 @@ document.querySelectorAll('.bts-toggle').forEach((toggle) => {
   });
 });
 
-// The hero video is desktop-only: phone visitors coming from a link in bio get the poster,
-// which saves them a 3 MB download before they even reach the music video.
-var heroVideo = document.querySelector('.hero video.bg[data-src]');
-if (heroVideo && window.matchMedia('(min-width: 761px)').matches && !reducedMotion.matches) {
-  var heroSource = document.createElement('source');
-  heroSource.src = heroVideo.dataset.src;
-  heroSource.type = 'video/mp4';
-  heroVideo.appendChild(heroSource);
-  heroVideo.load();
+// Highlights the section being read in the menu.
+const menuLinks = [...document.querySelectorAll('nav .links a[href^="#"]')];
+if (menuLinks.length) {
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    menuLinks.forEach((link) => link.toggleAttribute('aria-current', link.hash === '#' + entry.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('header[id], section[id], main section[id]').forEach((section) => observer.observe(section));
 }
