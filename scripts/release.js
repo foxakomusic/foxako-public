@@ -153,5 +153,5 @@ if (menuLinks.length) {
     if (!entry.isIntersecting) return;
     menuLinks.forEach((link) => link.toggleAttribute('aria-current', link.hash === '#' + entry.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('header[id], section[id], main section[id]').forEach((section) => observer.observe(section));
+  document.querySelectorAll('header[id], section[id], #watch, #listen').forEach((section) => observer.observe(section));
 }
