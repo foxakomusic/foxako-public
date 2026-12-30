@@ -25,7 +25,9 @@ if (dialog) {
       const thumbnail = isImage ? trigger : trigger.querySelector('img');
       opener = trigger;
       fullImage.src = trigger.dataset.full || thumbnail.src;
-      fullImage.alt = thumbnail.alt;
+      const credit = dialog.querySelector('.credit');
+      if (credit) { credit.textContent = trigger.dataset.credit || ''; credit.hidden = !trigger.dataset.credit; }
+      fullImage.alt = trigger.dataset.alt || thumbnail.alt;
       previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       dialog.showModal();

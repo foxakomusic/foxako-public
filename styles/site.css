@@ -194,3 +194,15 @@ nav .brand{position:relative}nav .brand canvas{display:none;height:36px;width:au
 @media(max-width:1000px) and (min-width:761px){nav .brand canvas{height:24px;image-rendering:auto}}
 @media(max-width:760px){nav .brand canvas{height:44px;image-rendering:auto}nav .brand.relief canvas.logotype{display:none}nav .brand.relief canvas.mark,nav .brand.relief canvas.logotype:only-of-type{display:block}nav .brand canvas.logotype{height:24px}nav .brand canvas.mark{height:42px}}
 .assis{position:absolute;left:0;top:0;z-index:25;max-width:none;pointer-events:none;image-rendering:pixelated}.heros,.salut{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* Hero: Foxako at home. The room always fills the hero, 16/9 like the drawing. */
+.hero.chez-moi{container-type:size}.chez-moi .wrap{pointer-events:none}.chez-moi .wrap a,.titre-hero{pointer-events:auto}.chez-moi .lead{max-width:28em}
+.piece{--w:max(100cqw,177.78cqh);position:absolute;width:var(--w);height:calc(var(--w)*.5625);right:0;top:calc((100cqh - var(--w)*.5625)*.6)}
+.piece .fond,.piece .repos{position:absolute;max-width:none;image-rendering:pixelated}.piece .fond{inset:0;width:100%;height:100%}.piece .repos{touch-action:pan-y}.piece .pose{position:absolute;height:1px;pointer-events:none}
+.voile{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 78% at 12% 96%,rgba(7,10,28,.94) 30%,rgba(7,10,28,.6) 62%,rgba(7,10,28,0) 100%)}
+.titre-hero{position:relative;width:520px;max-width:100%;margin-bottom:24px}.titre-hero img{display:block;width:100%}.titre-hero canvas{display:none;width:100%;height:auto;image-rendering:pixelated}.titre-hero.relief img{position:absolute;opacity:0}.titre-hero.relief canvas{display:block}
+@media(max-width:760px){.hero.chez-moi{background:var(--navy);min-height:620px}.piece{--w:max(100cqw,min(104cqh,212cqw));right:auto;left:calc(50cqw - var(--w)*.66);top:0}.voile{background:linear-gradient(0deg,var(--navy) 38%,rgba(7,10,28,.55) 48%,rgba(7,10,28,0) 60%)}}
+@media(max-width:1200px) and (min-width:761px){.chez-moi .titre-hero{width:380px}.chez-moi .lead{max-width:22em}}
+.piece .clin{position:absolute;max-width:none;image-rendering:pixelated;pointer-events:none}.piece .fondu{pointer-events:none}.piece .lampe,.piece .moata{position:absolute;padding:0;border:0;background:none;cursor:pointer}
+.merci{flex-basis:100%}.merci h3{margin-bottom:14px}.merci p{max-width:44em;margin:0 0 8px;color:var(--txt)}.merci b{color:var(--orange);font-weight:inherit}
+.piece .magie{position:absolute;inset:0;width:100%;height:100%;max-width:none;image-rendering:pixelated;pointer-events:none;z-index:2}.piece .zone{position:absolute;display:block;padding:0;border:0;background:none;cursor:pointer}
+.artwork-dialog[open]{flex-direction:column;gap:14px}.artwork-dialog img{min-height:0}.artwork-dialog .credit{margin:0;color:var(--txt);font-size:15px}
