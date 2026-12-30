@@ -206,3 +206,5 @@ nav .brand{position:relative}nav .brand canvas{display:none;height:36px;width:au
 .merci{flex-basis:100%}.merci h3{margin-bottom:14px}.merci p{max-width:44em;margin:0 0 8px;color:var(--txt)}.merci b{color:var(--orange);font-weight:inherit}
 .piece .magie{position:absolute;inset:0;width:100%;height:100%;max-width:none;image-rendering:pixelated;pointer-events:none;z-index:2}.piece .zone{position:absolute;display:block;padding:0;border:0;background:none;cursor:pointer}
 .artwork-dialog[open]{flex-direction:column;gap:14px}.artwork-dialog img{min-height:0}.artwork-dialog .credit{margin:0;color:var(--txt);font-size:15px}
+.artist .demarche>.stack{margin:14px -24px 0;padding:14px 18px 16px;border:24px solid transparent;border-image:url(../assets/trame_cadre.png) 24 fill/24px repeat;image-rendering:pixelated;margin-bottom:40px}
+@media(max-width:760px){.artist .demarche>.stack{margin:10px -20px 24px;padding:4px 2px 6px}}
